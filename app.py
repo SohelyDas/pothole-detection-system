@@ -362,7 +362,13 @@ if page == "Detect Potholes":
     )
 
     uploaded_file = st.file_uploader("Upload a road image", type=["jpg", "jpeg", "png"])
-    conf_threshold = st.slider("Detection confidence threshold", 0.05, 0.9, 0.25, 0.05)
+    conf_threshold = st.slider(
+    "Detection confidence threshold",
+    min_value=0.0,
+    max_value=1.0,
+    value=0.35,
+    step=0.05
+)
 
     if uploaded_file is not None:
         image = Image.open(uploaded_file).convert("RGB")

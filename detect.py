@@ -22,7 +22,11 @@ def get_severity(area_ratio):
 
 def detect_potholes(model, image_path, conf=0.25):
     """Run detection on a single image, return real pothole detections with severity."""
-    results = model(image_path, conf=conf, imgsz=640)
+    results = model(
+    image_path,
+    conf=conf,
+    imgsz=800
+)
     detections = []
 
     for r in results:
